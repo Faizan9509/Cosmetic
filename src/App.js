@@ -6,6 +6,8 @@ import About from "./About/About";
 import Products from "./Product/Product";
 import Header from "./Header/Header";
 import Footer from "./Footer/Footer";
+import Gallery from "./Gallery/Gallery";
+
 
 function App() {
   return (
@@ -16,6 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/gallery" element={<Gallery /> } />
       </Routes>
 
       <Footer />
