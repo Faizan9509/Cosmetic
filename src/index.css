@@ -1,13 +1,174 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+/* =================================
+   BELLE & BLOOM - GLOBAL ANIMATIONS
+================================= */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  overflow-x: hidden;
+}
+
+/* Smooth image transitions */
+img {
+  transition: transform 0.7s ease;
+}
+
+/* Luxury button hover */
+.primary-btn,
+.secondary-btn,
+.promo-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.primary-btn:hover,
+.promo-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(25, 62, 45, 0.2);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* 3D product card effect */
+.product-card {
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.product-card:hover {
+  transform: translateY(-12px) rotateX(2deg);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Category image zoom */
+.category-card {
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.category-card img {
+  transition: transform 0.7s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.12);
+}
+
+.category-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Gallery image effect */
+.gallery-item,
+.gallery-card {
+  overflow: hidden;
+}
+
+.gallery-item img,
+.gallery-card img {
+  transition: transform 0.7s ease;
+}
+
+.gallery-item:hover img,
+.gallery-card:hover img {
+  transform: scale(1.08);
+}
+
+/* Hero floating animation */
+.hero-image {
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Soft glow animation */
+.hero-label,
+.section-heading > span {
+  animation: softGlow 3s ease-in-out infinite;
+}
+
+@keyframes softGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Header link hover */
+header a,
+nav a {
+  transition: color 0.3s ease;
+}
+
+/* Footer links */
+footer a {
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+footer a:hover {
+  padding-left: 5px;
+}
+
+/* Interactive buttons */
+button {
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+/* Accessible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #bd9860;
+  outline-offset: 4px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

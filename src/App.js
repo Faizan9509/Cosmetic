@@ -1,27 +1,54 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import React, { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+import Header from "./Header/Header";
+import Footer from "./Footer/Footer";
 import Home from "./Home/Home";
 import About from "./About/About";
 import Products from "./Product/Product";
-import Header from "./Header/Header";
-import Footer from "./Footer/Footer";
 import Gallery from "./Gallery/Gallery";
 
+function AnimatedRoutes() {
+  const location = useLocation();
 
-function App() {
+  useEffect(() => {
+    AOS.init({
+      duration: 900,
+      once: true,
+      offset: 100,
+      easing: "ease-out-cubic",
+      mirror: false,
+    });
+  }, []);
+
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [location.pathname]);
+
   return (
-    <BrowserRouter>
+    <>
       <Header />
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/gallery" element={<Gallery /> } />
+        <Route path="/gallery" element={<Gallery />} />
       </Routes>
 
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AnimatedRoutes />
     </BrowserRouter>
   );
 }

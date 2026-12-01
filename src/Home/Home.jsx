@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 const categories = [
@@ -72,7 +73,7 @@ function Home() {
 
       {/* Hero Section */}
       <section className="hero">
-        <div className="hero-content">
+        <div className="hero-content" data-aos="fade-right">
           <span className="hero-label">
             BEAUTY • STYLE • ELEGANCE
           </span>
@@ -88,13 +89,13 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="/products" className="primary-btn">
+            <Link to="/products" className="primary-btn">
               Shop Collection →
-            </a>
+            </Link>
 
-            <a href="/about" className="secondary-btn">
+            <Link to="/about" className="secondary-btn">
               Discover More
-            </a>
+            </Link>
           </div>
 
           <div className="hero-note">
@@ -102,7 +103,7 @@ function Home() {
           </div>
         </div>
 
-        <div className="hero-image">
+        <div className="hero-image" data-aos="zoom-in" data-aos-delay="200">
           <img
             src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000"
             alt="Beauty and cosmetics collection"
@@ -117,38 +118,41 @@ function Home() {
 
       {/* Categories Section */}
       <section className="categories-section">
-        <div className="section-heading">
+        <div className="section-heading" data-aos="fade-up">
           <span>EXPLORE OUR COLLECTION</span>
           <h2>Shop By Category</h2>
           <p>Find something beautiful for every version of you.</p>
         </div>
 
         <div className="category-grid">
-          {categories.map((category) => (
-            <a
-              href="/products"
+          {categories.map((category, index) => (
+            <Link
+              to="/products"
               className="category-card"
               key={category.name}
+              data-aos="fade-up"
+              data-aos-delay={index * 120}
             >
               <img src={category.image} alt={category.name} />
+
               <div className="category-overlay">
                 <h3>{category.name}</h3>
                 <span>Explore Collection →</span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>
 
       {/* Featured Products */}
       <section className="featured-section">
-        <div className="section-heading">
+        <div className="section-heading" data-aos="fade-up">
           <span>HANDPICKED FOR YOU</span>
           <h2>Our Favourite Finds</h2>
           <p>Discover the products everyone is loving.</p>
         </div>
 
-        <div className="filter-buttons">
+        <div className="filter-buttons" data-aos="fade-up">
           {["All", "Skincare", "Makeup", "Accessories", "Fragrances"].map(
             (category) => (
               <button
@@ -165,8 +169,13 @@ function Home() {
         </div>
 
         <div className="product-grid">
-          {filteredProducts.map((product) => (
-            <div className="product-card" key={product.id}>
+          {filteredProducts.map((product, index) => (
+            <div
+              className="product-card"
+              key={product.id}
+              data-aos="fade-up"
+              data-aos-delay={index * 120}
+            >
               <div className="product-image">
                 <img src={product.image} alt={product.name} />
                 <span className="product-tag">{product.tag}</span>
@@ -183,9 +192,7 @@ function Home() {
                   <strong>₹{product.price}</strong>
 
                   <button
-                    onClick={() =>
-                      setCartCount((count) => count + 1)
-                    }
+                    onClick={() => setCartCount((count) => count + 1)}
                   >
                     + Add
                   </button>
@@ -195,32 +202,33 @@ function Home() {
           ))}
         </div>
 
-        <div className="view-all">
-          <a href="/products" className="primary-btn">
+        <div className="view-all" data-aos="zoom-in">
+          <Link to="/products" className="primary-btn">
             View All Products →
-          </a>
+          </Link>
         </div>
 
-        <p className="cart-message">
+        <p className="cart-message" data-aos="fade-up">
           Your shopping selections: {cartCount}
         </p>
       </section>
 
       {/* Promotional Section */}
       <section className="promo-section">
-        <div className="promo-content">
+        <div className="promo-content" data-aos="fade-right">
           <span>A LITTLE SOMETHING SPECIAL</span>
           <h2>Beauty Begins With You.</h2>
           <p>
             Celebrate your unique style with our carefully
             selected cosmetics and accessories.
           </p>
-          <a href="/products" className="promo-btn">
+
+          <Link to="/products" className="promo-btn">
             Explore Now →
-          </a>
+          </Link>
         </div>
 
-        <div className="promo-image">
+        <div className="promo-image" data-aos="fade-left">
           <img
             src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=800"
             alt="Beauty skincare products"
@@ -230,19 +238,19 @@ function Home() {
 
       {/* Brand Promise */}
       <section className="promise-section">
-        <div>
+        <div data-aos="fade-up" data-aos-delay="0">
           <span>✿</span>
           <h3>Beauty & Care</h3>
           <p>Thoughtfully selected products.</p>
         </div>
 
-        <div>
+        <div data-aos="fade-up" data-aos-delay="150">
           <span>♡</span>
           <h3>Style For Everyone</h3>
           <p>Find your own unique style.</p>
         </div>
 
-        <div>
+        <div data-aos="fade-up" data-aos-delay="300">
           <span>✧</span>
           <h3>Made To Shine</h3>
           <p>Feel confident every day.</p>
