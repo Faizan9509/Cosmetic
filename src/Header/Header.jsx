@@ -25,7 +25,7 @@ function Header() {
           <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
           <NavLink to="/about" onClick={closeMenu}>About</NavLink>
           <NavLink to="/products" onClick={closeMenu}>Products</NavLink>
-          <NavLink to="/offers" onClick={closeMenu}>Offers</NavLink>
+         {/* <NavLink to="/offers" onClick={closeMenu}>Offers</NavLink>*/}
           <NavLink to="/gallery" onClick={closeMenu}>Gallery</NavLink>
           <NavLink to="/testimonials" onClick={closeMenu}>Testimonials</NavLink>
           <NavLink to="/faqs" onClick={closeMenu}>FAQs</NavLink>

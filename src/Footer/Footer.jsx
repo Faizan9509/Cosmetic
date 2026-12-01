@@ -12,7 +12,7 @@ function Footer() {
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
             <img
-              src="/belle-bloom-logo.png"
+              src="/belle-bloom.png"
               alt="Belle & Bloom"
             />
           </Link>
