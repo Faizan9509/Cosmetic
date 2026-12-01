@@ -8,7 +8,6 @@ import About from "./About/About";
 
 import Header from "./Header/Header";
 
-// Add this only after creating your Footer component:
 // import Footer from "./Footer/Footer";
 
 function App() {
