@@ -410,3 +410,58 @@
     font-size: 36px;
   }
 }
+
+/* ===================================
+   FLYING PRODUCT TO CART ANIMATION
+=================================== */
+
+.flying-product {
+  position: fixed;
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 99999;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  animation: flyToCart 0.85s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+@keyframes flyToCart {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      translate3d(var(--fly-x), var(--fly-y), 0)
+      scale(0.12);
+    opacity: 0;
+  }
+}
+
+.add-cart-btn {
+  transition: all 0.3s ease;
+}
+
+.add-cart-btn:active {
+  transform: scale(0.94);
+}
+
+.header-cart {
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-product {
+    animation: none;
+    display: none;
+  }
+}

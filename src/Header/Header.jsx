@@ -2,11 +2,13 @@
 import React, { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import "./Header.css";
+import { useCart } from "../Cart/CartContext";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  const { cartCount } = useCart();
 
   return (
     <header className="main-header">
@@ -34,11 +36,11 @@ function Header() {
 
         {/* Header Actions */}
         <div className="header-actions">
-          <Link to="/cart" className="cart-link" aria-label="Shopping cart">
-            <span className="cart-icon">♡</span>
-            <span className="cart-text">Cart</span>
-          </Link>
-
+          <Link to="/cart" className="header-cart">
+            <span className="cart-heart">🛒</span>
+             Cart
+             <span className="cart-count">{cartCount}</span>
+        </Link>
           <button
             className="menu-toggle"
             onClick={() => setMenuOpen(!menuOpen)}

@@ -11,7 +11,8 @@ import Home from "./Home/Home";
 import About from "./About/About";
 import Products from "./Product/Product";
 import Gallery from "./Gallery/Gallery";
-
+import { CartProvider } from "./Cart/CartContext";
+import Cart from "./Cart/Cart";
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -38,6 +39,8 @@ function AnimatedRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/products" element={<Products />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/cart" element={<Cart />} />
+
       </Routes>
 
       <Footer />
@@ -47,9 +50,11 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AnimatedRoutes />
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <AnimatedRoutes />
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 

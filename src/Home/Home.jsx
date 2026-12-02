@@ -14,11 +14,11 @@ const categories = [
   },
   {
     name: "Accessories",
-    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600",
+    image: "acc.jpg",
   },
   {
     name: "Fragrances",
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600",
+    image: "frag.jpg",
   },
 ];
 
