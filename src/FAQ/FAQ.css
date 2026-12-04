@@ -1,0 +1,152 @@
+
+.faq-page {
+  background: #fffdf9;
+  color: #193e2d;
+}
+
+.faq-hero {
+  text-align: center;
+  padding: 100px 20px;
+  background: #f8eeee;
+}
+
+.faq-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 20px 0;
+}
+
+.faq-hero p {
+  color: #777;
+  line-height: 1.8;
+}
+
+.faq-content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 85px 25px;
+}
+
+.faq-intro {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.faq-intro h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.faq-intro p {
+  color: #777;
+  line-height: 1.8;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e9e1d8;
+  margin-bottom: 12px;
+}
+
+.faq-question {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #193e2d;
+  padding: 23px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: #bd9860;
+}
+
+.faq-icon {
+  font-size: 27px;
+  color: #bd9860;
+}
+
+.faq-answer {
+  padding: 0 35px 20px 5px;
+  animation: faqOpen 0.3s ease;
+}
+
+.faq-answer p {
+  color: #777;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.faq-bottom {
+  text-align: center;
+  background: #193e2d;
+  color: white;
+  padding: 65px 20px;
+}
+
+.faq-bottom h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.faq-bottom p {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.faq-bottom a {
+  display: inline-block;
+  padding: 13px 30px;
+  background: #d99b9d;
+  color: #193e2d;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.faq-bottom a:hover {
+  background: white;
+}
+
+@keyframes faqOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .faq-content {
+    padding: 60px 20px;
+  }
+
+  .faq-question {
+    font-size: 14px;
+  }
+}
+.faq-answer {
+  animation: faqOpen 0.4s ease both;
+}
+
+@keyframes faqOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

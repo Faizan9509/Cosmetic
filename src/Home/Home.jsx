@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
@@ -57,9 +57,45 @@ const products = [
   },
 ];
 
+// Hero slider images
+const heroImages = [
+  {
+    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000",
+    title: "Feel Beautiful. Be You.",
+    label: "THE BEAUTY EDIT",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=1000",
+    title: "Glow Every Day.",
+    label: "THE SKINCARE EDIT",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1000",
+    title: "Style Your Beauty.",
+    label: "THE MAKEUP EDIT",
+  },
+  {
+    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=1000",
+    title: "Elegance In Every Detail.",
+    label: "THE FRAGRANCE EDIT",
+  },
+];
+
 function Home() {
   const [cartCount, setCartCount] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
+
+  // Hero slider state
+  const [currentImage, setCurrentImage] = useState(0);
+
+  // Change image automatically every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const filteredProducts =
     activeCategory === "All"
@@ -73,6 +109,7 @@ function Home() {
 
       {/* Hero Section */}
       <section className="hero">
+
         <div className="hero-content" data-aos="fade-right">
           <span className="hero-label">
             BEAUTY • STYLE • ELEGANCE
@@ -103,16 +140,37 @@ function Home() {
           </div>
         </div>
 
+        {/* Automatic Hero Image Slider */}
         <div className="hero-image" data-aos="zoom-in" data-aos-delay="200">
+
           <img
-            src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000"
+            key={currentImage}
+            src={heroImages[currentImage].image}
             alt="Beauty and cosmetics collection"
+            className="hero-slider-image"
           />
 
           <div className="hero-image-label">
-            <span>THE BEAUTY EDIT</span>
-            <strong>Feel Beautiful. Be You.</strong>
+            <span>{heroImages[currentImage].label}</span>
+            <strong>{heroImages[currentImage].title}</strong>
           </div>
+
+          {/* Slider Navigation Dots */}
+          <div className="hero-dots">
+            {heroImages.map((item, index) => (
+              <button
+                key={index}
+                className={
+                  currentImage === index
+                    ? "hero-dot active"
+                    : "hero-dot"
+                }
+                onClick={() => setCurrentImage(index)}
+                aria-label={`Show image ${index + 1}`}
+              />
+            ))}
+          </div>
+
         </div>
       </section>
 
@@ -212,6 +270,80 @@ function Home() {
           Your shopping selections: {cartCount}
         </p>
       </section>
+
+{/* Customer Testimonials */}
+<section className="home-testimonials">
+
+  <div className="section-heading" data-aos="fade-up">
+    <span>LOVE FROM OUR CUSTOMERS</span>
+    <h2>What Our Customers Say</h2>
+    <p>Real experiences, beautiful smiles, and happy customers.</p>
+  </div>
+
+  <div className="home-testimonial-grid">
+
+    <div className="home-testimonial-card" data-aos="fade-up">
+      <div className="testimonial-stars">★★★★★</div>
+      <div className="testimonial-quote">“</div>
+      <p>
+        I absolutely love the quality of the products!
+        Everything feels premium and beautiful.
+        Definitely shopping again!
+      </p>
+      <div className="testimonial-customer">
+        <div className="testimonial-avatar">AP</div>
+        <div>
+          <h3>Ayesha Patel</h3>
+          <span>Verified Customer</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      className="home-testimonial-card"
+      data-aos="fade-up"
+      data-aos-delay="150"
+    >
+      <div className="testimonial-stars">★★★★★</div>
+      <div className="testimonial-quote">“</div>
+      <p>
+        Belle & Bloom has become my favourite place
+        for beauty and accessories. The collection
+        is elegant and stylish.
+      </p>
+      <div className="testimonial-customer">
+        <div className="testimonial-avatar">RS</div>
+        <div>
+          <h3>Riya Shah</h3>
+          <span>Verified Customer</span>
+        </div>
+      </div>
+    </div>
+
+    <div
+      className="home-testimonial-card"
+      data-aos="fade-up"
+      data-aos-delay="300"
+    >
+      <div className="testimonial-stars">★★★★★</div>
+      <div className="testimonial-quote">“</div>
+      <p>
+        Beautiful products and a lovely shopping
+        experience. I really appreciate the quality
+        and attention to detail.
+      </p>
+      <div className="testimonial-customer">
+        <div className="testimonial-avatar">AM</div>
+        <div>
+          <h3>Ananya Mehta</h3>
+          <span>Verified Customer</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
       {/* Promotional Section */}
       <section className="promo-section">

@@ -13,6 +13,10 @@ import Products from "./Product/Product";
 import Gallery from "./Gallery/Gallery";
 import { CartProvider } from "./Cart/CartContext";
 import Cart from "./Cart/Cart";
+//import Testimonials from "./Testimonials/Testimonials";
+import FAQ from "./FAQ/FAQ";
+import Contact from "./Contact/Contact";
+
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -40,7 +44,9 @@ function AnimatedRoutes() {
         <Route path="/products" element={<Products />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/cart" element={<Cart />} />
-
+        {/* <Route path="/testimonials" element={<Testimonials />} /> */}
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
 
       <Footer />

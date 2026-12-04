@@ -95,6 +95,37 @@ const products = [
     description: "A beautiful fragrance collection for gifting.",
     tag: "Popular",
   },
+  {
+    id: 10,
+    name: "Makeup Kit",
+    category: "Makeup",
+    price: 3499,
+    oldPrice: 4999,
+    image: "pr1.jpg",
+    description: "A complete makeup kit for everyday use.",
+    tag: "Bestseller",
+  },
+  {
+    id: 11,
+    name: "C-prime serum",
+    category: "Skincare",
+    price: 1499,
+    oldPrice: 1999,
+    image: "pr2.jpg",
+    description: "A powerful serum for radiant skin.",
+    tag: "Popular",
+  },
+  {
+    id: 12,
+    name: "Makeup Kit",
+    category: "Makeup",
+    price: 2499,
+    oldPrice: 3999,
+    image: "pr3.jpg",
+    description: "A complete makeup kit for everyday use.",
+    tag: "Popular",
+  },
+
 ];
 
 const categories = [

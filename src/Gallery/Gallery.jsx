@@ -60,10 +60,10 @@ const galleryImages = [
   },
   {
     id: 9,
-    category: "Makeup",
-    title: "The Beauty Edit",
+    category: "Fragrances",
+    title: "Eau de Parfum",
     image:
-      "https://images.unsplash.com/photo-1583241800698-e8ab01830a74?w=900",
+      "frag.jpg",
   },
 ];
 

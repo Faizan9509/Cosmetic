@@ -14,8 +14,61 @@ function Cart() {
     cartTotal,
   } = useCart();
 
+  // WhatsApp Checkout
+  const handleWhatsAppCheckout = () => {
+    // Replace with your business WhatsApp number
+    const phoneNumber = "9104079808";
+
+    if (cartItems.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    // Generate order details
+    const orderDetails = cartItems
+      .map((item, index) => {
+        return (
+          `${index + 1}. ${item.name}\n` +
+          `Category: ${item.category}\n` +
+          `Quantity: ${item.quantity}\n` +
+          `Price: ₹${item.price}\n` +
+          `Subtotal: ₹${item.price * item.quantity}`
+        );
+      })
+      .join("\n\n");
+
+    // Create WhatsApp message
+    const message = `
+Hello Belle & Bloom! 🌸
+
+I would like to place an order.
+
+*ORDER DETAILS*
+
+${orderDetails}
+
+-------------------------
+*Subtotal: ₹${cartTotal}*
+*Delivery: Free*
+*Total Amount: ₹${cartTotal}*
+-------------------------
+
+Please confirm my order.
+
+Thank you! 💚
+`;
+
+    // Open WhatsApp
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <main className="cart-page">
+
       <div className="cart-heading">
         <span>YOUR BEAUTY SELECTION</span>
         <h1>Shopping Cart</h1>
@@ -27,15 +80,19 @@ function Cart() {
           <div className="empty-cart-icon">♡</div>
           <h2>Your cart is waiting to bloom!</h2>
           <p>You haven't added any products yet.</p>
+
           <Link to="/products" className="cart-shop-btn">
             Explore Products →
           </Link>
         </div>
       ) : (
         <div className="cart-layout">
+
+          {/* Cart Items */}
           <div className="cart-items">
             {cartItems.map((item) => (
               <div className="cart-item" key={item.id}>
+
                 <img src={item.image} alt={item.name} />
 
                 <div className="cart-item-info">
@@ -43,6 +100,7 @@ function Cart() {
                   <h3>{item.name}</h3>
                   <strong>₹{item.price}</strong>
 
+                  {/* Quantity Controls */}
                   <div className="quantity-controls">
                     <button onClick={() => decreaseQuantity(item.id)}>
                       −
@@ -55,6 +113,7 @@ function Cart() {
                     </button>
                   </div>
 
+                  {/* Remove Product */}
                   <button
                     className="remove-btn"
                     onClick={() => removeFromCart(item.id)}
@@ -66,11 +125,14 @@ function Cart() {
                 <strong className="item-total">
                   ₹{item.price * item.quantity}
                 </strong>
+
               </div>
             ))}
           </div>
 
-          <aside className="cart-summary">
+          {/* Order Summary */}
+          <aside className="cart-summary" data-aos="fade-left">
+
             <h2>Order Summary</h2>
 
             <div>
@@ -88,20 +150,29 @@ function Cart() {
               <strong>₹{cartTotal}</strong>
             </div>
 
-            <button className="checkout-btn">
+            {/* WhatsApp Checkout */}
+            <button
+              className="checkout-btn"
+              onClick={handleWhatsAppCheckout}
+            >
               Proceed to Checkout →
             </button>
 
-            <button className="clear-cart-btn" onClick={clearCart}>
+            <button
+              className="clear-cart-btn"
+              onClick={clearCart}
+            >
               Clear Cart
             </button>
 
             <Link to="/products" className="continue-shopping">
               ← Continue Shopping
             </Link>
+
           </aside>
         </div>
       )}
+
     </main>
   );
 }
