@@ -33,6 +33,19 @@
   line-height: 1.9;
   max-width: 270px;
 }
+/* Footer Logo */
+.footer-logo-image {
+  width: 210px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+
+  background-color: #fffdf9;
+  padding: 12px 15px;
+  border-radius: 10px;
+
+  margin-bottom: 25px;
+}
 
 /* SOCIAL LINKS */
 

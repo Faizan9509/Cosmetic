@@ -8,15 +8,15 @@ function Footer() {
 
       <div className="footer-container">
 
-        {/* Brand Information */}
-        <div className="footer-brand">
-          <Link to="/" className="footer-logo">
-            <img
-              src="/belle-bloom.png"
-              alt="Belle & Bloom"
-            />
-          </Link>
-
+      {/* Brand Information */}
+    <div className="footer-brand">
+    <Link to="/" className="footer-logo">
+      <img
+          src="/belle-bloom.png"
+          alt="Belle & Bloom"
+          className="footer-logo-image"
+      />
+      </Link>
           <p>
             Discover beauty, elegance and style with our
             carefully selected collection of cosmetics
@@ -62,7 +62,7 @@ function Footer() {
         {/* Contact */}
         <div className="footer-column footer-contact">
           <h3>Get In Touch</h3>
-          <p><span>✉</span> hello@belleandbloom.com</p>
+          <p><span>✉</span> bellaandbloom@gmail.com</p>
           <p><span>⌖</span> India</p>
           <p><span>♡</span> Beauty • Style • Elegance</p>
         </div>

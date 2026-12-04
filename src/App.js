@@ -16,6 +16,8 @@ import Cart from "./Cart/Cart";
 //import Testimonials from "./Testimonials/Testimonials";
 import FAQ from "./FAQ/FAQ";
 import Contact from "./Contact/Contact";
+import ScrollToTop from "./ScrolltoTop";
+import Chatbot from "./Chatbot/Chatbot";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -50,6 +52,9 @@ function AnimatedRoutes() {
       </Routes>
 
       <Footer />
+
+          <Chatbot />
+
     </>
   );
 }
@@ -58,6 +63,7 @@ function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <AnimatedRoutes />
       </BrowserRouter>
     </CartProvider>
