@@ -1,132 +1,10 @@
 
-import React, { useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../Cart/CartContext";
 import "./Product.css";
 
-const products = [
-  {
-    id: 1,
-    name: "Hydrating Face Serum",
-    category: "Skincare",
-    price: 599,
-    oldPrice: 799,
-    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
-    description: "A lightweight serum for fresh, hydrated skin.",
-    tag: "Bestseller",
-  },
-  {
-    id: 2,
-    name: "Rose Glow Moisturizer",
-    category: "Skincare",
-    price: 449,
-    oldPrice: 599,
-    image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600",
-    description: "Daily moisture for soft and glowing skin.",
-    tag: "Popular",
-  },
-  {
-    id: 3,
-    name: "Luxury Lipstick",
-    category: "Makeup",
-    price: 399,
-    oldPrice: 499,
-    image: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600",
-    description: "Rich colour with a smooth, creamy finish.",
-    tag: "New",
-  },
-  {
-    id: 4,
-    name: "Everyday Makeup Kit",
-    category: "Makeup",
-    price: 899,
-    oldPrice: 1099,
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600",
-    description: "Your everyday essentials in one beautiful kit.",
-    tag: "Bestseller",
-  },
-  {
-    id: 5,
-    name: "Elegant Gold Earrings",
-    category: "Accessories",
-    price: 499,
-    oldPrice: 699,
-    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600",
-    description: "Minimal earrings for every occasion.",
-    tag: "Trending",
-  },
-  {
-    id: 6,
-    name: "Classic Handbag",
-    category: "Accessories",
-    price: 1299,
-    oldPrice: 1599,
-    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
-    description: "A timeless accessory for your everyday style.",
-    tag: "Popular",
-  },
-  {
-    id: 7,
-    name: "Floral Perfume",
-    category: "Fragrances",
-    price: 749,
-    oldPrice: 899,
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",
-    description: "A soft floral fragrance that stays with you.",
-    tag: "New",
-  },
-  {
-    id: 8,
-    name: "Luxury Perfume Set",
-    category: "Fragrances",
-    price: 1499,
-    oldPrice: 1799,
-    image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600",
-    description: "A beautiful fragrance collection for gifting.",
-    tag: "Exclusive",
-  },
-  {
-    id: 9,
-    name: "Bleu de Chanel Eau de Parfum",
-    category: "Fragrances",
-    price: 2499,
-    oldPrice: 3999,
-    image: "frag.jpg",
-    description: "A beautiful fragrance collection for gifting.",
-    tag: "Popular",
-  },
-  {
-    id: 10,
-    name: "Makeup Kit",
-    category: "Makeup",
-    price: 3499,
-    oldPrice: 4999,
-    image: "pr1.jpg",
-    description: "A complete makeup kit for everyday use.",
-    tag: "Bestseller",
-  },
-  {
-    id: 11,
-    name: "C-prime serum",
-    category: "Skincare",
-    price: 1499,
-    oldPrice: 1999,
-    image: "pr2.jpg",
-    description: "A powerful serum for radiant skin.",
-    tag: "Popular",
-  },
-  {
-    id: 12,
-    name: "Makeup Kit",
-    category: "Makeup",
-    price: 2499,
-    oldPrice: 3999,
-    image: "pr3.jpg",
-    description: "A complete makeup kit for everyday use.",
-    tag: "Popular",
-  },
-
-];
+const API_URL = "http://localhost/belle-bloom-api/products/";
 
 const categories = [
   "All",
@@ -137,13 +15,67 @@ const categories = [
 ];
 
 function Products() {
+  // Products from MySQL
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Existing states
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
   const [addedProduct, setAddedProduct] = useState(null);
   const [flyingItems, setFlyingItems] = useState([]);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const animationId = useRef(0);
+
+  // Read search query from Home page URL
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    const searchQuery = searchParams.get("search") || "";
+
+    setSearch(searchQuery);
+    setSelectedCategory("All");
+  }, [searchParams]);
+
+  // Fetch products from PHP and MySQL
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+          throw new Error("Failed to connect to the products API.");
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.products)) {
+          throw new Error("Unable to load products.");
+        }
+
+        const formattedProducts = data.products.map((product) => ({
+          ...product,
+          price: Number(product.price),
+          oldPrice: Number(product.oldPrice),
+        }));
+
+        setProducts(formattedProducts);
+      } catch (err) {
+        console.error("Products API Error:", err);
+        setError("Unable to load products. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, []);
 
   // Shared cart
   const { addToCart, cartCount } = useCart();
@@ -155,8 +87,12 @@ function Products() {
         selectedCategory === "All" ||
         product.category === selectedCategory;
 
+      const searchText = search.toLowerCase().trim();
+
       const matchesSearch =
-        product.name.toLowerCase().includes(search.toLowerCase());
+        product.name.toLowerCase().includes(searchText) ||
+        product.category.toLowerCase().includes(searchText) ||
+        (product.description || "").toLowerCase().includes(searchText);
 
       return matchesCategory && matchesSearch;
     });
@@ -170,7 +106,15 @@ function Products() {
     }
 
     return result;
-  }, [selectedCategory, search, sort]);
+  }, [products, selectedCategory, search, sort]);
+
+  // Clear search and category filters
+  const handleClearFilters = () => {
+    setSearch("");
+    setSelectedCategory("All");
+    setSort("default");
+    setSearchParams({});
+  };
 
   // Add to cart with flying animation
   const handleAddToCart = (product, event) => {
@@ -302,6 +246,13 @@ function Products() {
 
         </div>
 
+        {/* Search Results Count */}
+        {!loading && !error && search.trim() && (
+          <p className="product-search-result">
+            {filteredProducts.length} product(s) found for "{search}"
+          </p>
+        )}
+
         {/* Category Filters */}
         <div className="product-categories">
           {categories.map((category) => (
@@ -322,7 +273,17 @@ function Products() {
         {/* Product Grid */}
         <div className="product-grid">
 
-          {filteredProducts.length > 0 ? (
+          {loading ? (
+            <p>Loading products...</p>
+          ) : error ? (
+            <div className="no-products">
+              <h3>Unable to Load Products</h3>
+              <p>{error}</p>
+              <button onClick={() => window.location.reload()}>
+                Try Again
+              </button>
+            </div>
+          ) : filteredProducts.length > 0 ? (
             filteredProducts.map((product, index) => (
               <article
                 className="product-card"
@@ -354,6 +315,14 @@ function Products() {
                     {product.description}
                   </p>
 
+                  <button
+                    type="button"
+                    className="view-details-btn"
+                    onClick={() => setSelectedProduct(product)}
+                  >
+                    View Details
+                  </button>
+
                   <div className="product-price">
                     <strong>₹{product.price}</strong>
                     <del>₹{product.oldPrice}</del>
@@ -381,12 +350,7 @@ function Products() {
                 Try another search or select a different category.
               </p>
 
-              <button
-                onClick={() => {
-                  setSearch("");
-                  setSelectedCategory("All");
-                }}
-              >
+              <button onClick={handleClearFilters}>
                 Clear Filters
               </button>
             </div>
@@ -394,6 +358,58 @@ function Products() {
 
         </div>
       </section>
+
+      {/* Product Details Popup */}
+      {selectedProduct && (
+        <div
+          className="product-modal-overlay"
+          onClick={() => setSelectedProduct(null)}
+        >
+          <div
+            className="product-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setSelectedProduct(null)}
+            >
+              &times;
+            </button>
+
+            <div className="product-modal-image">
+              <img
+                src={selectedProduct.image}
+                alt={selectedProduct.name}
+              />
+            </div>
+
+            <div className="product-modal-info">
+              <span className="product-category">
+                {selectedProduct.category}
+              </span>
+
+              <h2>{selectedProduct.name}</h2>
+
+              <p>{selectedProduct.description}</p>
+
+              <div className="product-price">
+                <strong>₹{selectedProduct.price}</strong>
+                <del>₹{selectedProduct.oldPrice}</del>
+              </div>
+
+              <button
+                className="add-cart-btn"
+                onClick={(event) => {
+                  handleAddToCart(selectedProduct, event);
+                  setSelectedProduct(null);
+                }}
+              >
+                Add to Bag +
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Promotional Section */}
       <section className="products-promo" data-aos="fade-up">

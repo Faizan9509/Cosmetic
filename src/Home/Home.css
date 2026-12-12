@@ -684,3 +684,154 @@
     padding: 60px 6%;
   }
 }
+
+/* Home Search Section */
+.home-search-section {
+  padding: 55px 20px;
+  background: #fffdf9;
+  text-align: center;
+}
+
+.home-search-content {
+  max-width: 700px;
+  margin: auto;
+}
+
+.home-search-content > span {
+  color: #bd9860;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.home-search-content h2 {
+  color: #193e2d;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.home-search-content p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.home-search-bar {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e5d9d0;
+  border-radius: 50px;
+  padding: 5px 20px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 5px 20px rgba(25, 62, 45, 0.07);
+  transition: 0.3s ease;
+}
+
+.home-search-bar:focus-within {
+  border-color: #193e2d;
+  box-shadow: 0 5px 20px rgba(25, 62, 45, 0.13);
+}
+
+.search-icon {
+  color: #bd9860;
+  font-size: 27px;
+  margin-right: 12px;
+}
+
+.home-search-bar input {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 13px 0;
+  font-size: 14px;
+  background: transparent;
+  color: #193e2d;
+}
+
+.home-search-bar input::placeholder {
+  color: #999;
+}
+
+.clear-search {
+  border: none;
+  background: transparent;
+  color: #193e2d;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.no-search-results {
+  text-align: center;
+  color: #777;
+  padding: 35px 15px;
+  font-size: 15px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .home-search-section {
+    padding: 40px 18px;
+  }
+
+  .home-search-content h2 {
+    font-size: 25px;
+  }
+
+  .home-search-bar {
+    padding: 4px 14px;
+  }
+
+  .home-search-bar input {
+    font-size: 12px;
+  }
+}
+/* Home Search Improvements */
+
+.home-search-button {
+  background: #193e2d;
+  color: #fffdf9;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.home-search-button:hover {
+  background: #bd9860;
+}
+
+.home-search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.search-feedback {
+  margin-top: 15px;
+  color: #193e2d;
+  font-size: 14px;
+}
+
+.featured-section {
+  scroll-margin-top: 100px;
+}
+
+/* Mobile Responsive Search */
+
+@media (max-width: 600px) {
+  .home-search-button {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  .home-search-bar {
+    gap: 5px;
+    padding: 5px 10px;
+  }
+}

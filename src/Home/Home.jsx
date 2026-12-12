@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Home.css";
 
 const categories = [
@@ -82,13 +82,15 @@ const heroImages = [
 ];
 
 function Home() {
+  const navigate = useNavigate();
+
   const [cartCount, setCartCount] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
-
-  // Hero slider state
   const [currentImage, setCurrentImage] = useState(0);
+  const [searchTerm, setSearchTerm] = useState("");
+  const featuredRef = useRef(null);
 
-  // Change image automatically every 3 seconds
+  // Change hero image automatically every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
@@ -97,12 +99,32 @@ function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  const filteredProducts =
-    activeCategory === "All"
-      ? products
-      : products.filter(
-          (product) => product.category === activeCategory
-        );
+  // Filter featured products by category and search term
+  const filteredProducts = products.filter((product) => {
+    const search = searchTerm.trim().toLowerCase();
+
+    const matchesCategory =
+      activeCategory === "All" || product.category === activeCategory;
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  // Search all products from the Products page
+  const handleSearchSubmit = (event) => {
+    event.preventDefault();
+
+    const query = searchTerm.trim();
+
+    if (query) {
+      navigate(`/products?search=${encodeURIComponent(query)}`);
+    } else {
+      navigate("/products");
+    }
+  };
 
   return (
     <main className="home-page">
@@ -174,6 +196,60 @@ function Home() {
         </div>
       </section>
 
+      {/* Home Search Section */}
+      <section className="home-search-section" data-aos="fade-up">
+        <div className="home-search-content">
+
+          <span>FIND YOUR FAVOURITE</span>
+
+          <h2>What Are You Looking For?</h2>
+
+          <p>
+            Discover something beautiful from our collection.
+          </p>
+
+          <form
+            className="home-search-bar"
+            onSubmit={handleSearchSubmit}
+          >
+            <span className="search-icon">⌕</span>
+
+            <input
+              type="text"
+              placeholder="Search your favourite products..."
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setActiveCategory("All");
+              }}
+              aria-label="Search products"
+            />
+
+            {searchTerm && (
+              <button
+                type="button"
+                className="clear-search"
+                onClick={() => setSearchTerm("")}
+                aria-label="Clear search"
+              >
+                ×
+              </button>
+            )}
+
+            <button type="submit" className="home-search-button">
+              Search
+            </button>
+          </form>
+
+          {searchTerm.trim() && (
+            <p className="search-feedback" aria-live="polite">
+              Press Search to explore matching products from our full collection.
+            </p>
+          )}
+
+        </div>
+      </section>
+
       {/* Categories Section */}
       <section className="categories-section">
         <div className="section-heading" data-aos="fade-up">
@@ -203,13 +279,15 @@ function Home() {
       </section>
 
       {/* Featured Products */}
-      <section className="featured-section">
+      <section className="featured-section" ref={featuredRef}>
+
         <div className="section-heading" data-aos="fade-up">
           <span>HANDPICKED FOR YOU</span>
           <h2>Our Favourite Finds</h2>
           <p>Discover the products everyone is loving.</p>
         </div>
 
+        {/* Category Filter Buttons */}
         <div className="filter-buttons" data-aos="fade-up">
           {["All", "Skincare", "Makeup", "Accessories", "Fragrances"].map(
             (category) => (
@@ -218,7 +296,10 @@ function Home() {
                 className={
                   activeCategory === category ? "filter active" : "filter"
                 }
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setSearchTerm("");
+                }}
               >
                 {category}
               </button>
@@ -226,39 +307,46 @@ function Home() {
           )}
         </div>
 
-        <div className="product-grid">
-          {filteredProducts.map((product, index) => (
-            <div
-              className="product-card"
-              key={product.id}
-              data-aos="fade-up"
-              data-aos-delay={index * 120}
-            >
-              <div className="product-image">
-                <img src={product.image} alt={product.name} />
-                <span className="product-tag">{product.tag}</span>
-              </div>
+        {/* Filtered Product Grid */}
+        {filteredProducts.length > 0 ? (
+          <div className="product-grid">
+            {filteredProducts.map((product, index) => (
+              <div
+                className="product-card"
+                key={product.id}
+                data-aos="fade-up"
+                data-aos-delay={index * 120}
+              >
+                <div className="product-image">
+                  <img src={product.image} alt={product.name} />
+                  <span className="product-tag">{product.tag}</span>
+                </div>
 
-              <div className="product-info">
-                <span className="product-category">
-                  {product.category}
-                </span>
+                <div className="product-info">
+                  <span className="product-category">
+                    {product.category}
+                  </span>
 
-                <h3>{product.name}</h3>
+                  <h3>{product.name}</h3>
 
-                <div className="product-bottom">
-                  <strong>₹{product.price}</strong>
+                  <div className="product-bottom">
+                    <strong>₹{product.price}</strong>
 
-                  <button
-                    onClick={() => setCartCount((count) => count + 1)}
-                  >
-                    + Add
-                  </button>
+                    <button
+                      onClick={() => setCartCount((count) => count + 1)}
+                    >
+                      + Add
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="no-search-results">
+            No products found. Try another search.
+          </p>
+        )}
 
         <div className="view-all" data-aos="zoom-in">
           <Link to="/products" className="primary-btn">
@@ -269,87 +357,94 @@ function Home() {
         <p className="cart-message" data-aos="fade-up">
           Your shopping selections: {cartCount}
         </p>
+
       </section>
 
-{/* Customer Testimonials */}
-<section className="home-testimonials">
+      {/* Customer Testimonials */}
+      <section className="home-testimonials">
 
-  <div className="section-heading" data-aos="fade-up">
-    <span>LOVE FROM OUR CUSTOMERS</span>
-    <h2>What Our Customers Say</h2>
-    <p>Real experiences, beautiful smiles, and happy customers.</p>
-  </div>
-
-  <div className="home-testimonial-grid">
-
-    <div className="home-testimonial-card" data-aos="fade-up">
-      <div className="testimonial-stars">★★★★★</div>
-      <div className="testimonial-quote">“</div>
-      <p>
-        I absolutely love the quality of the products!
-        Everything feels premium and beautiful.
-        Definitely shopping again!
-      </p>
-      <div className="testimonial-customer">
-        <div className="testimonial-avatar">AP</div>
-        <div>
-          <h3>Ayesha Patel</h3>
-          <span>Verified Customer</span>
+        <div className="section-heading" data-aos="fade-up">
+          <span>LOVE FROM OUR CUSTOMERS</span>
+          <h2>What Our Customers Say</h2>
+          <p>Real experiences, beautiful smiles, and happy customers.</p>
         </div>
-      </div>
-    </div>
 
-    <div
-      className="home-testimonial-card"
-      data-aos="fade-up"
-      data-aos-delay="150"
-    >
-      <div className="testimonial-stars">★★★★★</div>
-      <div className="testimonial-quote">“</div>
-      <p>
-        Belle & Bloom has become my favourite place
-        for beauty and accessories. The collection
-        is elegant and stylish.
-      </p>
-      <div className="testimonial-customer">
-        <div className="testimonial-avatar">RS</div>
-        <div>
-          <h3>Riya Shah</h3>
-          <span>Verified Customer</span>
+        <div className="home-testimonial-grid">
+
+          <div className="home-testimonial-card" data-aos="fade-up">
+            <div className="testimonial-stars">★★★★★</div>
+            <div className="testimonial-quote">“</div>
+
+            <p>
+              I absolutely love the quality of the products!
+              Everything feels premium and beautiful.
+              Definitely shopping again!
+            </p>
+
+            <div className="testimonial-customer">
+              <div className="testimonial-avatar">AP</div>
+              <div>
+                <h3>Ayesha Patel</h3>
+                <span>Verified Customer</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="home-testimonial-card"
+            data-aos="fade-up"
+            data-aos-delay="150"
+          >
+            <div className="testimonial-stars">★★★★★</div>
+            <div className="testimonial-quote">“</div>
+
+            <p>
+              Belle & Bloom has become my favourite place
+              for beauty and accessories. The collection
+              is elegant and stylish.
+            </p>
+
+            <div className="testimonial-customer">
+              <div className="testimonial-avatar">RS</div>
+              <div>
+                <h3>Riya Shah</h3>
+                <span>Verified Customer</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            className="home-testimonial-card"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div className="testimonial-stars">★★★★★</div>
+            <div className="testimonial-quote">“</div>
+
+            <p>
+              Beautiful products and a lovely shopping
+              experience. I really appreciate the quality
+              and attention to detail.
+            </p>
+
+            <div className="testimonial-customer">
+              <div className="testimonial-avatar">AM</div>
+              <div>
+                <h3>Ananya Mehta</h3>
+                <span>Verified Customer</span>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div>
-    </div>
-
-    <div
-      className="home-testimonial-card"
-      data-aos="fade-up"
-      data-aos-delay="300"
-    >
-      <div className="testimonial-stars">★★★★★</div>
-      <div className="testimonial-quote">“</div>
-      <p>
-        Beautiful products and a lovely shopping
-        experience. I really appreciate the quality
-        and attention to detail.
-      </p>
-      <div className="testimonial-customer">
-        <div className="testimonial-avatar">AM</div>
-        <div>
-          <h3>Ananya Mehta</h3>
-          <span>Verified Customer</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
+      </section>
 
       {/* Promotional Section */}
       <section className="promo-section">
         <div className="promo-content" data-aos="fade-right">
           <span>A LITTLE SOMETHING SPECIAL</span>
           <h2>Beauty Begins With You.</h2>
+
           <p>
             Celebrate your unique style with our carefully
             selected cosmetics and accessories.
@@ -370,6 +465,7 @@ function Home() {
 
       {/* Brand Promise */}
       <section className="promise-section">
+
         <div data-aos="fade-up" data-aos-delay="0">
           <span>✿</span>
           <h3>Beauty & Care</h3>
@@ -387,6 +483,7 @@ function Home() {
           <h3>Made To Shine</h3>
           <p>Feel confident every day.</p>
         </div>
+
       </section>
 
     </main>
