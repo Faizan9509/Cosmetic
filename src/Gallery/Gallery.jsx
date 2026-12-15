@@ -65,6 +65,48 @@ const galleryImages = [
     image:
       "frag.jpg",
   },
+  {
+   id: 10,
+    category: "Makeup",
+    title: "Glamorous Look",
+    image:
+      "pr1.jpg",
+  },
+  {
+   id: 11,
+    category: "Skincare",
+    title: "Radiant Skin",
+    image:
+      "pr2.jpg",
+  },
+  {
+   id: 12,
+    category: "Makeup",
+    title: "Bold & Beautiful",
+    image:
+      "pr3.jpg",
+  },
+  {
+   id: 13,
+    category: "Fragrances",
+    title: "Signature Scent",
+    image:
+      "pr4.jpg",
+  },
+  {
+   id: 14,
+    category: "Skincare",
+    title: "Nourishing Care",
+    image:
+      "pr5.jpg",
+  },
+  {
+   id: 15,
+    category: "Accessories",
+    title: "Timeless Style",
+    image:
+      "pr6.jpg",
+  },
 ];
 
 const categories = [
@@ -73,6 +115,7 @@ const categories = [
   "Makeup",
   "Accessories",
   "Fragrances",
+
 ];
 
 function Gallery() {

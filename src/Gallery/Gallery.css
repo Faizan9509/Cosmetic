@@ -294,3 +294,109 @@
     font-size: 12px;
   }
 }
+
+/* ==========================================
+   BELLE & BLOOM - GALLERY BACKGROUND IMAGES
+========================================== */
+
+/* Main gallery page */
+.gallery-page {
+  background:
+    linear-gradient(
+      rgba(255, 253, 249, 0.93),
+      rgba(255, 253, 249, 0.93)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Introduction - soft floral background */
+.gallery-intro {
+  background:
+    linear-gradient(
+      rgba(247, 233, 232, 0.88),
+      rgba(247, 233, 232, 0.88)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85");
+
+  background-size: cover;
+  background-position: center;
+  max-width: 100%;
+  padding: 85px 20px 55px;
+}
+
+/* Gallery section - botanical background */
+.gallery-section {
+  background:
+    linear-gradient(
+      rgba(250, 246, 239, 0.92),
+      rgba(250, 246, 239, 0.92)
+    ),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Gallery cards */
+.gallery-card {
+  background:
+    linear-gradient(
+      rgba(247, 233, 232, 0.20),
+      rgba(247, 233, 232, 0.20)
+    ),
+    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85");
+
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(189, 152, 96, 0.25);
+  box-shadow: 0 8px 25px rgba(25, 62, 45, 0.07);
+}
+
+/* Gallery bottom banner */
+.gallery-banner {
+  background:
+    linear-gradient(
+      rgba(25, 62, 45, 0.91),
+      rgba(25, 62, 45, 0.91)
+    ),
+    url("https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Lightbox background */
+.gallery-lightbox {
+  background:
+    linear-gradient(
+      rgba(15, 35, 25, 0.94),
+      rgba(15, 35, 25, 0.94)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1400&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Mobile adjustments */
+@media (max-width: 550px) {
+  .gallery-page {
+    background-attachment: scroll;
+  }
+
+  .gallery-intro {
+    padding: 65px 20px 40px;
+  }
+
+  .gallery-section {
+    background-position: center;
+  }
+
+  .gallery-banner {
+    background-position: center;
+  }
+}

@@ -142,7 +142,7 @@ ${formData.message}
     <div className="contact-page">
 
       {/* Contact Hero */}
-      <section className="contact-hero" data-aos="fade-down">
+     {/* <section className="contact-hero" data-aos="fade-down">
         <span className="section-label">LET'S CONNECT</span>
 
         <h1>We'd Love To Hear From You</h1>
@@ -151,59 +151,15 @@ ${formData.message}
           Have a question or need assistance? Get in touch with
           the Belle & Bloom team.
         </p>
-      </section>
+      </section>*/}
 
       {/* Contact Section */}
       <section className="contact-section">
 
-        {/* Contact Information */}
-        <div className="contact-info" data-aos="fade-right">
-
-          <span className="section-label">GET IN TOUCH</span>
-
-          <h2>Let's Start A Conversation</h2>
-
-          <p>
-            Whether you have a question about our products or simply
-            want to say hello, our team is happy to help.
-          </p>
-
-          <div className="contact-detail">
-            <div className="contact-symbol">✉</div>
-
-            <div>
-              <h3>Email</h3>
-              <p>patelfaizan9509@gmail.com</p>
-            </div>
-          </div>
-
-          <div className="contact-detail">
-            <div className="contact-symbol">⌖</div>
-
-            <div>
-              <h3>Location</h3>
-              <p>India</p>
-            </div>
-          </div>
-
-          <div className="contact-detail">
-            <div className="contact-symbol">♡</div>
-
-            <div>
-              <h3>Our Promise</h3>
-              <p>
-                Making your beauty and style journey special.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Contact Form */}
+        {/* CONTACT FORM - DISPLAY FIRST */}
         <div
           className="contact-form-container"
-          data-aos="fade-left"
-          data-aos-delay="200"
+          data-aos="fade-up"
         >
 
           <h2>Send Us A Message</h2>
@@ -297,6 +253,49 @@ ${formData.message}
             </button>
 
           </form>
+        </div>
+
+        {/* CONTACT INFORMATION - DISPLAY AFTER FORM */}
+        <div className="contact-info" data-aos="fade-up">
+
+          <span className="section-label">GET IN TOUCH</span>
+
+          <h2>Let's Start A Conversation</h2>
+
+          <p>
+            Whether you have a question about our products or simply
+            want to say hello, our team is happy to help.
+          </p>
+
+          <div className="contact-detail">
+            <div className="contact-symbol">✉</div>
+
+            <div>
+              <h3>Email</h3>
+              <p>patelfaizan9509@gmail.com</p>
+            </div>
+          </div>
+
+          <div className="contact-detail">
+            <div className="contact-symbol">⌖</div>
+
+            <div>
+              <h3>Location</h3>
+              <p>India</p>
+            </div>
+          </div>
+
+          <div className="contact-detail">
+            <div className="contact-symbol">♡</div>
+
+            <div>
+              <h3>Our Promise</h3>
+              <p>
+                Making your beauty and style journey special.
+              </p>
+            </div>
+          </div>
+
         </div>
 
       </section>

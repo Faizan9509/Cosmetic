@@ -895,134 +895,144 @@
 }
 
 /* =========================================
-   PRODUCTS TABLE - KEEP ALL ACTIONS VISIBLE
+   PRODUCTS TABLE - READABLE SIZE + VISIBLE ACTIONS
    ========================================= */
 
-.admin-products-page,
+.admin-products-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
 .admin-table-container {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
   box-sizing: border-box;
-}
-
-.admin-products-page {
-  padding: 24px;
-}
-
-.admin-table-container {
-  display: block;
-  overflow: visible;
   background: #fff;
   border: 1px solid #eee5dc;
   border-radius: 10px;
 }
 
+/* Keep the table readable instead of squeezing every column. */
 .admin-products-table {
   width: 100%;
-  min-width: 0;
-  table-layout: fixed;
-  border-collapse: collapse;
+  min-width: 920px;
+  table-layout: auto;
+  border-collapse: separate;
   border-spacing: 0;
 }
 
 .admin-products-table th,
 .admin-products-table td {
-  box-sizing: border-box;
-  padding: 9px 5px;
-  text-align: center;
+  padding: 13px 12px;
+  text-align: left;
   vertical-align: middle;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  font-size: 11px;
+  white-space: nowrap;
+  font-size: 13px;
   border-bottom: 1px solid #eee5dc;
+  box-sizing: border-box;
 }
 
 .admin-products-table th {
   background: #193e2d;
   color: #fff;
+  font-weight: 600;
 }
 
 .admin-products-table td {
   color: #444;
+  background: #fff;
 }
 
-/* Fixed widths for the first seven columns.
-   The final Actions column is controlled separately below. */
+/* Give product information enough room. */
 .admin-products-table th:nth-child(1),
-.admin-products-table td:nth-child(1) { width: 6%; }
+.admin-products-table td:nth-child(1) {
+  min-width: 65px;
+}
 
 .admin-products-table th:nth-child(2),
-.admin-products-table td:nth-child(2) { width: 9%; }
+.admin-products-table td:nth-child(2) {
+  min-width: 90px;
+}
 
 .admin-products-table th:nth-child(3),
-.admin-products-table td:nth-child(3) { width: 18%; }
+.admin-products-table td:nth-child(3) {
+  min-width: 175px;
+  white-space: normal;
+}
 
 .admin-products-table th:nth-child(4),
-.admin-products-table td:nth-child(4) { width: 13%; }
+.admin-products-table td:nth-child(4) {
+  min-width: 125px;
+}
 
 .admin-products-table th:nth-child(5),
-.admin-products-table td:nth-child(5) { width: 10%; }
+.admin-products-table td:nth-child(5) {
+  min-width: 100px;
+}
 
 .admin-products-table th:nth-child(6),
-.admin-products-table td:nth-child(6) { width: 10%; }
+.admin-products-table td:nth-child(6) {
+  min-width: 100px;
+}
 
-.admin-products-table th:nth-child(7),
-.admin-products-table td:nth-child(7) { width: 10%; }
-
-/* Reserve a dedicated space for Edit and Delete.
-   This also works if the table has fewer columns. */
+/* Keep the Actions column visible at the right edge while scrolling. */
 .admin-products-table th:last-child,
 .admin-products-table td:last-child {
-  width: 125px;
-  min-width: 125px;
-  max-width: 125px;
-  padding-left: 6px;
-  padding-right: 6px;
-  overflow: hidden;
+  position: sticky;
+  right: 0;
+  min-width: 155px;
+  width: 155px;
+  background: #fff;
+  z-index: 2;
+  box-shadow: -5px 0 8px rgba(0, 0, 0, 0.07);
+}
+
+.admin-products-table th:last-child {
+  background: #193e2d;
+  color: #fff;
+  z-index: 3;
 }
 
 .admin-product-image {
   display: block;
-  width: 40px;
-  height: 40px;
-  max-width: 100%;
-  margin: 0 auto;
+  width: 52px;
+  height: 52px;
   object-fit: cover;
   border-radius: 7px;
 }
 
-/* Stack buttons so neither can extend beyond the Actions cell. */
 .admin-product-actions {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
+  flex-wrap: nowrap;
+  gap: 7px;
   width: 100%;
   min-width: 0;
-  max-width: 100%;
-  gap: 5px;
-  box-sizing: border-box;
 }
 
 .admin-product-actions button,
 .admin-product-actions .admin-edit-button,
 .admin-product-actions .admin-delete-button {
-  display: block;
-  width: 100%;
+  flex: 1 1 0;
   min-width: 0;
   max-width: 100%;
   margin: 0;
-  padding: 6px 4px;
+  padding: 8px 9px;
   box-sizing: border-box;
-  font-size: 11px;
-  line-height: 1.2;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
-/* Keep the table within the content area beside the sidebar. */
+/* Keep the content area beside the sidebar correctly sized. */
 .admin-layout,
 .admin-content,
 .admin-page-content {
@@ -1034,22 +1044,694 @@
 .admin-content {
   flex: 1 1 0;
   width: 0;
-  overflow-x: hidden;
 }
 
 .admin-page-content {
   width: 100%;
   min-width: 0;
-  padding: 24px;
   box-sizing: border-box;
   overflow-x: hidden;
 }
 
 /* Tablet */
 @media (max-width: 1100px) {
+  .admin-products-page {
+    padding: 20px;
+  }
+
+  .admin-products-table {
+    min-width: 880px;
+  }
+
+  .admin-products-table th,
+  .admin-products-table td {
+    padding: 11px 9px;
+    font-size: 12px;
+  }
+
+  .admin-products-table th:last-child,
+  .admin-products-table td:last-child {
+    min-width: 145px;
+    width: 145px;
+  }
+
+  .admin-product-image {
+    width: 46px;
+    height: 46px;
+  }
+
+  .admin-product-actions button,
+  .admin-product-actions .admin-edit-button,
+  .admin-product-actions .admin-delete-button {
+    padding: 7px 6px;
+    font-size: 11px;
+  }
+}
+
+/* Mobile: preserve readable table dimensions and allow scrolling. */
+@media (max-width: 768px) {
+  .admin-products-page {
+    padding: 14px;
+  }
+
+  .admin-table-container {
+    overflow-x: auto;
+  }
+
+  .admin-products-table {
+    min-width: 820px;
+  }
+
+  .admin-products-table th,
+  .admin-products-table td {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+
+  .admin-products-table th:last-child,
+  .admin-products-table td:last-child {
+    min-width: 140px;
+    width: 140px;
+  }
+
+  .admin-product-image {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+
+/* =========================================
+   BELLE & BLOOM - PRODUCT TABLE POLISH
+   ========================================= */
+
+.admin-products-page {
+  padding: 30px;
+}
+
+.admin-products-header {
+  margin-bottom: 24px;
+}
+
+.admin-products-header h1 {
+  font-size: 27px;
+  letter-spacing: -0.4px;
+}
+
+.admin-products-header p {
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-products-summary {
+  width: min(240px, 100%);
+  padding: 18px 22px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(25, 62, 45, 0.05);
+}
+
+.admin-products-summary span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-products-summary h2 {
+  font-size: 29px;
+}
+
+/* Table frame */
+.admin-table-container {
+  border: 1px solid #e8e0d7;
+  border-radius: 13px;
+  box-shadow: 0 7px 24px rgba(25, 62, 45, 0.06);
+  scrollbar-width: thin;
+  scrollbar-color: #bd9860 #f4eee7;
+}
+
+.admin-table-container::-webkit-scrollbar {
+  height: 9px;
+}
+
+.admin-table-container::-webkit-scrollbar-track {
+  background: #f4eee7;
+  border-radius: 20px;
+}
+
+.admin-table-container::-webkit-scrollbar-thumb {
+  background: #bd9860;
+  border-radius: 20px;
+}
+
+/* Table structure */
+.admin-products-table {
+  min-width: 940px;
+  background: #fff;
+}
+
+.admin-products-table thead th {
+  position: sticky;
+  top: 0;
+  padding: 16px 13px;
+  background: #193e2d;
+  color: #fffdf9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  border-bottom: 0;
+  z-index: 1;
+}
+
+.admin-products-table tbody td {
+  height: 78px;
+  padding: 12px 13px;
+  color: #514c46;
+  font-size: 13px;
+  line-height: 1.45;
+  border-bottom: 1px solid #f0ebe5;
+  transition: background 0.18s ease;
+}
+
+.admin-products-table tbody tr:nth-child(even) td {
+  background: #fdfbf8;
+}
+
+.admin-products-table tbody tr:hover td {
+  background: #f7f1e9;
+}
+
+.admin-products-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ID and product image */
+.admin-products-table td:first-child {
+  color: #8a8176;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-product-image {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #eee5dc;
+  border-radius: 9px;
+  background: #faf6ef;
+  padding: 2px;
+}
+
+/* Product labels */
+.admin-product-tag {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #f7e9e7;
+  color: #704b4b;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Sticky action area remains readable when the table scrolls. */
+.admin-products-table th:last-child,
+.admin-products-table td:last-child {
+  min-width: 160px;
+  width: 160px;
+  box-shadow: -6px 0 12px rgba(35, 42, 35, 0.07);
+}
+
+.admin-products-table thead th:last-child {
+  background: #193e2d;
+  z-index: 4;
+}
+
+.admin-products-table tbody tr:nth-child(odd) td:last-child {
+  background: #fff;
+}
+
+.admin-products-table tbody tr:nth-child(even) td:last-child {
+  background: #fdfbf8;
+}
+
+.admin-products-table tbody tr:hover td:last-child {
+  background: #f7f1e9;
+}
+
+/* Buttons */
+.admin-product-actions {
+  gap: 8px;
+}
+
+.admin-product-actions .admin-edit-button,
+.admin-product-actions .admin-delete-button {
+  min-height: 34px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.admin-product-actions .admin-edit-button {
+  background: #edf3ee;
+  color: #193e2d;
+  border-color: #dce8de;
+}
+
+.admin-product-actions .admin-edit-button:hover {
+  background: #193e2d;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.admin-product-actions .admin-delete-button {
+  background: #fff0ee;
+  color: #b13f36;
+  border-color: #f3d9d5;
+}
+
+.admin-product-actions .admin-delete-button:hover {
+  background: #b13f36;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.admin-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border-color: #d8c8b4;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.admin-refresh-button:hover {
+  background: #193e2d;
+  color: #fff;
+}
+
+/* Responsive spacing without shrinking the table text too much. */
+@media (max-width: 1100px) {
+  .admin-products-page {
+    padding: 22px;
+  }
+
+  .admin-products-table {
+    min-width: 900px;
+  }
+
+  .admin-products-table thead th {
+    padding: 13px 10px;
+    font-size: 10px;
+  }
+
+  .admin-products-table tbody td {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-products-page {
+    padding: 15px;
+  }
+
+  .admin-products-header h1 {
+    font-size: 23px;
+  }
+
+  .admin-products-table {
+    min-width: 860px;
+  }
+
+  .admin-products-table tbody td {
+    height: 68px;
+  }
+
+  .admin-product-image {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* =====================================
+   BELLE & BLOOM - PRODUCTS TABLE
+   No horizontal scrolling
+===================================== */
+
+.admin-products-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.admin-table-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: visible;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.admin-products-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* Column widths */
+.admin-products-table th:nth-child(1),
+.admin-products-table td:nth-child(1) {
+  width: 7%;
+}
+
+.admin-products-table th:nth-child(2),
+.admin-products-table td:nth-child(2) {
+  width: 12%;
+}
+
+.admin-products-table th:nth-child(3),
+.admin-products-table td:nth-child(3) {
+  width: 23%;
+}
+
+.admin-products-table th:nth-child(4),
+.admin-products-table td:nth-child(4) {
+  width: 16%;
+}
+
+.admin-products-table th:nth-child(5),
+.admin-products-table td:nth-child(5) {
+  width: 12%;
+}
+
+.admin-products-table th:nth-child(6),
+.admin-products-table td:nth-child(6) {
+  width: 13%;
+}
+
+.admin-products-table th:nth-child(7),
+.admin-products-table td:nth-child(7) {
+  width: 17%;
+}
+
+/* Table cells */
+.admin-products-table th,
+.admin-products-table td {
+  padding: 12px 7px;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+/* Product name */
+.admin-products-table td:nth-child(3) {
+  text-align: left;
+}
+
+/* Product images */
+.admin-products-table .admin-product-image {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: auto;
+}
+
+/* Actions */
+.admin-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-product-actions button {
+  padding: 7px 9px;
+  font-size: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Responsive layout */
+@media (max-width: 1100px) {
+  .admin-products-table th,
+  .admin-products-table td {
+    padding: 9px 4px;
+    font-size: 11px;
+  }
+
+  .admin-products-table .admin-product-image {
+    width: 42px;
+    height: 42px;
+  }
+
+  .admin-product-actions {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-products-table th,
+  .admin-products-table td {
+    padding: 7px 3px;
+    font-size: 10px;
+  }
+
+  .admin-products-table .admin-product-image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .admin-product-actions button {
+    padding: 5px 6px;
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================================
+   FINAL OVERRIDE - PRODUCTS TABLE FITS AVAILABLE WIDTH
+   Removes horizontal scrolling without hiding table columns.
+   ========================================================= */
+
+.admin-layout,
+.admin-content,
+.admin-page-content,
+.admin-products-page {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-content {
+  flex: 1 1 0;
+  width: 0;
+}
+
+.admin-page-content {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.admin-products-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.admin-table-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  box-sizing: border-box;
+  border: 1px solid #e8e0d7;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.admin-products-table {
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Seven columns: ID, Image, Product Name, Category, Price, Old Price, Actions */
+.admin-products-table th:nth-child(1),
+.admin-products-table td:nth-child(1) { width: 6%; }
+
+.admin-products-table th:nth-child(2),
+.admin-products-table td:nth-child(2) { width: 11%; }
+
+.admin-products-table th:nth-child(3),
+.admin-products-table td:nth-child(3) { width: 22%; }
+
+.admin-products-table th:nth-child(4),
+.admin-products-table td:nth-child(4) { width: 16%; }
+
+.admin-products-table th:nth-child(5),
+.admin-products-table td:nth-child(5) { width: 12%; }
+
+.admin-products-table th:nth-child(6),
+.admin-products-table td:nth-child(6) { width: 14%; }
+
+.admin-products-table th:nth-child(7),
+.admin-products-table td:nth-child(7) { width: 19%; }
+
+.admin-products-table th,
+.admin-products-table td {
+  min-width: 0 !important;
+  max-width: 100%;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: 12px;
+}
+
+.admin-products-table thead th {
+  background: #193e2d;
+  color: #fffdf9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.admin-products-table tbody td {
+  color: #514c46;
+  text-align: center;
+  border-bottom: 1px solid #f0ebe5;
+}
+
+.admin-products-table tbody tr:nth-child(even) td {
+  background: #fdfbf8;
+}
+
+.admin-products-table tbody tr:hover td {
+  background: #f7f1e9;
+}
+
+.admin-products-table td:nth-child(3),
+.admin-products-table th:nth-child(3) {
+  text-align: left;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.admin-products-table .admin-product-image {
+  display: block;
+  width: 46px;
+  height: 46px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2px;
+  object-fit: cover;
+  border: 1px solid #eee5dc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* Keep both action buttons inside the Actions column. */
+.admin-products-table th:last-child,
+.admin-products-table td:last-child {
+  position: static;
+  width: 19%;
+  min-width: 0 !important;
+  box-shadow: none;
+}
+
+.admin-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-product-actions .admin-edit-button,
+.admin-product-actions .admin-delete-button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 7px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* On narrower layouts, stack the action buttons rather than overflow. */
+@media (max-width: 1050px) {
+  .admin-products-page {
+    padding: 14px;
+  }
+
+  .admin-page-content {
+    padding: 14px;
+  }
+
+  .admin-products-table th,
+  .admin-products-table td {
+    padding: 9px 5px;
+    font-size: 11px;
+  }
+
+  .admin-products-table .admin-product-image {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-product-actions {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .admin-product-actions .admin-edit-button,
+  .admin-product-actions .admin-delete-button {
+    width: 100%;
+    padding: 6px 5px;
+  }
+}
+
+@media (max-width: 768px) {
   .admin-products-page,
   .admin-page-content {
-    padding: 16px;
+    padding: 10px;
   }
 
   .admin-products-table th,
@@ -1058,63 +1740,13 @@
     font-size: 10px;
   }
 
-  .admin-products-table th:last-child,
-  .admin-products-table td:last-child {
-    width: 112px;
-    min-width: 112px;
-    max-width: 112px;
+  .admin-products-table .admin-product-image {
+    width: 30px;
+    height: 30px;
   }
 
-  .admin-product-image {
-    width: 34px;
-    height: 34px;
-  }
-
-  .admin-product-actions button,
-  .admin-product-actions .admin-edit-button,
-  .admin-product-actions .admin-delete-button {
-    padding: 5px 3px;
-    font-size: 10px;
-  }
-}
-
-/* Mobile and narrow screens */
-@media (max-width: 768px) {
-  .admin-products-page,
-  .admin-page-content {
-    padding: 12px;
-  }
-
-  .admin-table-container {
-    overflow: visible;
-  }
-
-  .admin-products-table th,
-  .admin-products-table td {
-    padding: 6px 2px;
+  .admin-products-table thead th {
     font-size: 9px;
-  }
-
-  .admin-products-table th:last-child,
-  .admin-products-table td:last-child {
-    width: 88px;
-    min-width: 88px;
-    max-width: 88px;
-  }
-
-  .admin-product-image {
-    width: 28px;
-    height: 28px;
-  }
-
-  .admin-product-actions {
-    gap: 4px;
-  }
-
-  .admin-product-actions button,
-  .admin-product-actions .admin-edit-button,
-  .admin-product-actions .admin-delete-button {
-    padding: 4px 2px;
-    font-size: 9px;
+    letter-spacing: 0;
   }
 }

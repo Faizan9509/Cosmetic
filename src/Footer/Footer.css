@@ -176,3 +176,45 @@
     grid-column: auto;
   }
 }
+
+/* SOCIAL MEDIA BRAND LOGOS */
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bd9860;
+  border-radius: 50%;
+  color: #fffdf9;
+  background: #193e2d;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icon svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+
+.social-icon:hover {
+  background: #d99b9d;
+  color: #193e2d;
+  border-color: #d99b9d;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .social-links {
+    justify-content: center;
+  }
+}

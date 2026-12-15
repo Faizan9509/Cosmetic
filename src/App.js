@@ -23,6 +23,12 @@ import Contact from "./Contact/Contact";
 import ScrollToTop from "./ScrolltoTop";
 import Chatbot from "./Chatbot/Chatbot";
 
+// Customer Components
+import { CustomerProvider } from "./Customer/CustomerContext";
+import Register from "./Customer/Register";
+import CustomerLogin from "./Customer/Login";
+import Account from "./Customer/Account";
+
 // Admin Components
 import Login from "./Admin/Login";
 import Dashboard from "./Admin/Dashboard";
@@ -34,8 +40,6 @@ import AdminLayout from "./Admin/AdminLayout";
 
 function AnimatedRoutes() {
   const location = useLocation();
-
-  // Check whether the current page is an admin page
   const isAdmin = location.pathname.startsWith("/admin");
 
   useEffect(() => {
@@ -54,7 +58,6 @@ function AnimatedRoutes() {
 
   return (
     <>
-      {/* Public Website Header */}
       {!isAdmin && <Header />}
 
       <Routes>
@@ -67,23 +70,23 @@ function AnimatedRoutes() {
         <Route path="/faq" element={<FAQ />} />
         <Route path="/contact" element={<Contact />} />
 
-       
-{/* Admin Routes */}
-          <Route path="/admin/login" element={<Login />} />
-          <Route path="/admin" element={<AdminLayout />}>
+        {/* Customer Routes */}
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<CustomerLogin />} />
+        <Route path="/account" element={<Account />} />
+
+        {/* Admin Routes */}
+        <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin" element={<AdminLayout />}>
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="products/add" element={<AddProduct />} />
           <Route path="products/edit/:id" element={<EditProduct />} />
-        <Route path="enquiries" element={<Enquiries />} />
-    </Route>
-
+          <Route path="enquiries" element={<Enquiries />} />
+        </Route>
       </Routes>
 
-      {/* Public Website Footer */}
       {!isAdmin && <Footer />}
-
-      {/* Hide Chatbot from Admin Pages */}
       {!isAdmin && <Chatbot />}
     </>
   );
@@ -93,8 +96,10 @@ function App() {
   return (
     <CartProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <AnimatedRoutes />
+        <CustomerProvider>
+          <ScrollToTop />
+          <AnimatedRoutes />
+        </CustomerProvider>
       </BrowserRouter>
     </CartProvider>
   );

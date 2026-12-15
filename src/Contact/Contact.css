@@ -175,3 +175,127 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Contact section: Form first, information second */
+
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.contact-form-container {
+  order: 1;
+  width: 100%;
+  max-width: 750px;
+}
+
+.contact-info {
+  order: 2;
+  width: 100%;
+  max-width: 750px;
+}
+
+/* ==========================================
+   BELLE & BLOOM - CONTACT BACKGROUND IMAGES
+========================================== */
+
+/* Main contact page */
+.contact-page {
+  background:
+    linear-gradient(
+      rgba(255, 253, 249, 0.92),
+      rgba(255, 253, 249, 0.92)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Contact hero, if used */
+.contact-hero {
+  background:
+    linear-gradient(
+      rgba(247, 233, 232, 0.88),
+      rgba(247, 233, 232, 0.88)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Main contact section */
+.contact-section {
+  background:
+    linear-gradient(
+      rgba(250, 246, 239, 0.91),
+      rgba(250, 246, 239, 0.91)
+    ),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* Contact form - elegant ivory glass effect */
+.contact-form-container {
+  background:
+    linear-gradient(
+      rgba(255, 253, 249, 0.94),
+      rgba(255, 253, 249, 0.94)
+    ),
+    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85");
+
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(189, 152, 96, 0.3);
+  box-shadow: 0 15px 40px rgba(25, 62, 45, 0.10);
+}
+
+/* Contact icons */
+.contact-symbol {
+  background: #f3e2e1;
+  border: 1px solid rgba(189, 152, 96, 0.25);
+  box-shadow: 0 5px 15px rgba(25, 62, 45, 0.06);
+}
+
+/* Contact information */
+.contact-info {
+  padding: 30px;
+  background: rgba(255, 253, 249, 0.78);
+  border: 1px solid rgba(189, 152, 96, 0.2);
+  border-radius: 10px;
+}
+
+/* Form input styling */
+.contact-form input,
+.contact-form textarea {
+  background: rgba(255, 253, 249, 0.95);
+}
+
+/* Mobile adjustments */
+@media (max-width: 800px) {
+  .contact-page {
+    background-attachment: scroll;
+  }
+
+  .contact-section {
+    background-position: center;
+    padding: 55px 6%;
+  }
+
+  .contact-form-container,
+  .contact-info {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .contact-info {
+    padding: 22px;
+  }
+}

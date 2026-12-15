@@ -476,3 +476,124 @@
     padding: 70px 6%;
   }
 }
+
+/* =====================================
+   BELLE & BLOOM - ABOUT PAGE BACKGROUND IMAGES
+===================================== */
+
+/* STORY SECTION - Soft botanical background */
+.story-section {
+  background:
+    linear-gradient(
+      rgba(255, 253, 249, 0.91),
+      rgba(255, 253, 249, 0.91)
+    ),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* ABOUT GALLERY - Keep existing gallery images visible */
+.about-gallery {
+  background:
+    linear-gradient(
+      rgba(250, 246, 239, 0.90),
+      rgba(250, 246, 239, 0.90)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* JOURNEY - Natural botanical background */
+.journey-section {
+  background:
+    linear-gradient(
+      rgba(232, 239, 233, 0.88),
+      rgba(232, 239, 233, 0.88)
+    ),
+    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* PURPOSE - Elegant beauty background */
+.purpose-section {
+  background:
+    linear-gradient(
+      rgba(247, 233, 232, 0.93),
+      rgba(247, 233, 232, 0.93)
+    ),
+    url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* MISSION CARD */
+.mission-card {
+  background:
+    linear-gradient(
+      rgba(25, 62, 45, 0.91),
+      rgba(25, 62, 45, 0.91)
+    ),
+    url("https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* VISION CARD */
+.vision-card {
+  background:
+    linear-gradient(
+      rgba(247, 233, 232, 0.90),
+      rgba(247, 233, 232, 0.90)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* BRAND VALUES - Soft sage botanical background */
+.brand-values {
+  background:
+    linear-gradient(
+      rgba(232, 239, 233, 0.92),
+      rgba(232, 239, 233, 0.92)
+    ),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* FINAL SECTION - Premium forest green background */
+.about-final {
+  background:
+    linear-gradient(
+      rgba(25, 62, 45, 0.91),
+      rgba(25, 62, 45, 0.91)
+    ),
+    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=85");
+
+  background-size: cover;
+  background-position: center;
+}
+
+/* MOBILE IMAGE POSITIONING */
+@media (max-width: 600px) {
+  .story-section,
+  .about-gallery,
+  .journey-section,
+  .purpose-section,
+  .brand-values,
+  .about-final {
+    background-position: center;
+    background-size: cover;
+  }
+}

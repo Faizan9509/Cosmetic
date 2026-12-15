@@ -4,7 +4,26 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../Cart/CartContext";
 import "./Product.css";
 
-const API_URL = "http://localhost/belle-bloom-api/products/";
+const API_BASE_URL = "http://192.168.1.27/belle-bloom-api";
+const API_URL = `${API_BASE_URL}/products/`;
+
+const getProductImageUrl = (image) => {
+  if (!image) return "";
+
+  const cleanImage = image.trim();
+
+  if (/^https?:\/\//i.test(cleanImage)) {
+    return cleanImage;
+  }
+
+  const imagePath = cleanImage.replace(/^\/+/, "");
+
+  if (imagePath.startsWith("uploads/")) {
+    return `${API_BASE_URL}/${imagePath}`;
+  }
+
+  return `/${imagePath}`;
+};
 
 const categories = [
   "All",
@@ -20,19 +39,32 @@ function Products() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Existing states
+  // Filters and sorting
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
+
+  // Product view selector
+  const [viewMode, setViewMode] = useState("auto");
+
+  // Cart and animations
   const [addedProduct, setAddedProduct] = useState(null);
   const [flyingItems, setFlyingItems] = useState([]);
+
+  // Product details popup
   const [selectedProduct, setSelectedProduct] = useState(null);
+
+  // Live search suggestions
+  const [showProductSuggestions, setShowProductSuggestions] =
+    useState(false);
 
   const animationId = useRef(0);
 
-  // Read search query from Home page URL
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const { addToCart, cartCount } = useCart();
+
+  // Read search query from URL
   useEffect(() => {
     const searchQuery = searchParams.get("search") || "";
 
@@ -62,7 +94,10 @@ function Products() {
         const formattedProducts = data.products.map((product) => ({
           ...product,
           price: Number(product.price),
-          oldPrice: Number(product.oldPrice),
+          oldPrice:
+            product.oldPrice !== null && product.oldPrice !== ""
+              ? Number(product.oldPrice)
+              : null,
         }));
 
         setProducts(formattedProducts);
@@ -77,8 +112,26 @@ function Products() {
     fetchProducts();
   }, []);
 
-  // Shared cart
-  const { addToCart, cartCount } = useCart();
+  // Open product selected from Header search
+  useEffect(() => {
+    const productId = searchParams.get("product");
+
+    if (!productId || products.length === 0) return;
+
+    const product = products.find(
+      (item) => String(item.id) === String(productId)
+    );
+
+    if (product) {
+      setSelectedProduct(product);
+      setShowProductSuggestions(false);
+
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.delete("product");
+
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [products, searchParams, setSearchParams]);
 
   // Filter and sort products
   const filteredProducts = useMemo(() => {
@@ -108,11 +161,43 @@ function Products() {
     return result;
   }, [products, selectedCategory, search, sort]);
 
-  // Clear search and category filters
+  // Live search suggestions
+  const productSuggestions = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    if (!query) return [];
+
+    return products
+      .filter((product) =>
+        [
+          product.name,
+          product.category,
+          product.description || "",
+        ].some((value) =>
+          String(value).toLowerCase().includes(query)
+        )
+      )
+      .slice(0, 5);
+  }, [products, search]);
+
+  // Select a suggested product
+  const handleSuggestionClick = (product) => {
+    setSelectedProduct(product);
+    setSearch(product.name);
+    setSelectedCategory("All");
+    setShowProductSuggestions(false);
+
+    setSearchParams({
+      search: product.name,
+    });
+  };
+
+  // Clear filters
   const handleClearFilters = () => {
     setSearch("");
     setSelectedCategory("All");
     setSort("default");
+    setShowProductSuggestions(false);
     setSearchParams({});
   };
 
@@ -169,7 +254,7 @@ function Products() {
       {flyingItems.map((item) => (
         <img
           key={item.id}
-          src={item.image}
+          src={getProductImageUrl(item.image)}
           alt=""
           className="flying-product"
           style={{
@@ -183,10 +268,7 @@ function Products() {
 
       {/* Page Banner */}
       <section className="products-banner">
-        <div
-          className="products-banner-content"
-          data-aos="fade-up"
-        >
+        <div className="products-banner-content" data-aos="fade-up">
           <span className="products-eyebrow">
             BELLE & BLOOM COLLECTION
           </span>
@@ -217,7 +299,7 @@ function Products() {
           <p>Discover something beautiful for yourself.</p>
         </div>
 
-        {/* Cart Counter and Toolbar */}
+        {/* Toolbar */}
         <div className="products-toolbar">
 
           <Link to="/cart" className="cart-counter">
@@ -225,14 +307,57 @@ function Products() {
             <strong>{cartCount}</strong>
           </Link>
 
-          <input
-            type="text"
-            className="product-search"
-            placeholder="Search products..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          {/* Live Product Search */}
+          <div className="product-search-container">
+            <input
+              type="text"
+              className="product-search"
+              placeholder="Search products..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setShowProductSuggestions(true);
+              }}
+              onFocus={() => setShowProductSuggestions(true)}
+              onBlur={() => setShowProductSuggestions(false)}
+              aria-label="Search products"
+            />
 
+            {showProductSuggestions && search.trim() && (
+              <div className="product-search-suggestions">
+                {productSuggestions.length > 0 ? (
+                  productSuggestions.map((product) => (
+                    <button
+                      type="button"
+                      className="product-suggestion-item"
+                      key={product.id}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => handleSuggestionClick(product)}
+                    >
+                      <img
+                        src={getProductImageUrl(product.image)}
+                        alt={product.name}
+                      />
+
+                      <span className="product-suggestion-details">
+                        <strong>{product.name}</strong>
+                        <small>{product.category}</small>
+                        <b>
+                          ₹{product.price.toLocaleString("en-IN")}
+                        </b>
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <p className="product-no-suggestions">
+                    No matching products found.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Sorting */}
           <select
             className="product-sort"
             value={sort}
@@ -244,6 +369,23 @@ function Products() {
             <option value="name">Name: A to Z</option>
           </select>
 
+          {/* Product View Selector */}
+          <div className="product-view-selector">
+            <label htmlFor="product-view">View:</label>
+
+            <select
+              id="product-view"
+              className="product-view-select"
+              value={viewMode}
+              onChange={(e) => setViewMode(e.target.value)}
+            >
+              <option value="auto">Responsive Grid</option>
+              <option value="grid-2">2 Columns</option>
+              <option value="grid-3">3 Columns</option>
+              <option value="grid-4">4 Columns</option>
+              <option value="list">List View</option>
+            </select>
+          </div>
         </div>
 
         {/* Search Results Count */}
@@ -271,7 +413,7 @@ function Products() {
         </div>
 
         {/* Product Grid */}
-        <div className="product-grid">
+        <div className={`product-grid product-grid-${viewMode}`}>
 
           {loading ? (
             <p>Loading products...</p>
@@ -279,6 +421,7 @@ function Products() {
             <div className="no-products">
               <h3>Unable to Load Products</h3>
               <p>{error}</p>
+
               <button onClick={() => window.location.reload()}>
                 Try Again
               </button>
@@ -293,14 +436,16 @@ function Products() {
               >
                 <div className="product-image-wrapper">
                   <img
-                    src={product.image}
+                    src={getProductImageUrl(product.image)}
                     alt={product.name}
                     className="product-image"
                   />
 
-                  <span className="product-tag">
-                    {product.tag}
-                  </span>
+                  {product.tag && (
+                    <span className="product-tag">
+                      {product.tag}
+                    </span>
+                  )}
                 </div>
 
                 <div className="product-info">
@@ -325,7 +470,10 @@ function Products() {
 
                   <div className="product-price">
                     <strong>₹{product.price}</strong>
-                    <del>₹{product.oldPrice}</del>
+
+                    {product.oldPrice !== null && (
+                      <del>₹{product.oldPrice}</del>
+                    )}
                   </div>
 
                   <button
@@ -378,7 +526,7 @@ function Products() {
 
             <div className="product-modal-image">
               <img
-                src={selectedProduct.image}
+                src={getProductImageUrl(selectedProduct.image)}
                 alt={selectedProduct.name}
               />
             </div>
@@ -394,7 +542,10 @@ function Products() {
 
               <div className="product-price">
                 <strong>₹{selectedProduct.price}</strong>
-                <del>₹{selectedProduct.oldPrice}</del>
+
+                {selectedProduct.oldPrice !== null && (
+                  <del>₹{selectedProduct.oldPrice}</del>
+                )}
               </div>
 
               <button

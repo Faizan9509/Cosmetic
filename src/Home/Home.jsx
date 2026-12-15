@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 const categories = [
@@ -57,7 +57,6 @@ const products = [
   },
 ];
 
-// Hero slider images
 const heroImages = [
   {
     image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000",
@@ -82,15 +81,10 @@ const heroImages = [
 ];
 
 function Home() {
-  const navigate = useNavigate();
-
   const [cartCount, setCartCount] = useState(0);
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentImage, setCurrentImage] = useState(0);
-  const [searchTerm, setSearchTerm] = useState("");
-  const featuredRef = useRef(null);
 
-  // Change hero image automatically every 3 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % heroImages.length);
@@ -99,39 +93,18 @@ function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  // Filter featured products by category and search term
   const filteredProducts = products.filter((product) => {
-    const search = searchTerm.trim().toLowerCase();
-
-    const matchesCategory =
-      activeCategory === "All" || product.category === activeCategory;
-
-    const matchesSearch =
-      product.name.toLowerCase().includes(search) ||
-      product.category.toLowerCase().includes(search);
-
-    return matchesCategory && matchesSearch;
+    return (
+      activeCategory === "All" ||
+      product.category === activeCategory
+    );
   });
-
-  // Search all products from the Products page
-  const handleSearchSubmit = (event) => {
-    event.preventDefault();
-
-    const query = searchTerm.trim();
-
-    if (query) {
-      navigate(`/products?search=${encodeURIComponent(query)}`);
-    } else {
-      navigate("/products");
-    }
-  };
 
   return (
     <main className="home-page">
 
       {/* Hero Section */}
       <section className="hero">
-
         <div className="hero-content" data-aos="fade-right">
           <span className="hero-label">
             BEAUTY • STYLE • ELEGANCE
@@ -164,7 +137,6 @@ function Home() {
 
         {/* Automatic Hero Image Slider */}
         <div className="hero-image" data-aos="zoom-in" data-aos-delay="200">
-
           <img
             key={currentImage}
             src={heroImages[currentImage].image}
@@ -177,7 +149,6 @@ function Home() {
             <strong>{heroImages[currentImage].title}</strong>
           </div>
 
-          {/* Slider Navigation Dots */}
           <div className="hero-dots">
             {heroImages.map((item, index) => (
               <button
@@ -192,61 +163,6 @@ function Home() {
               />
             ))}
           </div>
-
-        </div>
-      </section>
-
-      {/* Home Search Section */}
-      <section className="home-search-section" data-aos="fade-up">
-        <div className="home-search-content">
-
-          <span>FIND YOUR FAVOURITE</span>
-
-          <h2>What Are You Looking For?</h2>
-
-          <p>
-            Discover something beautiful from our collection.
-          </p>
-
-          <form
-            className="home-search-bar"
-            onSubmit={handleSearchSubmit}
-          >
-            <span className="search-icon">⌕</span>
-
-            <input
-              type="text"
-              placeholder="Search your favourite products..."
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setActiveCategory("All");
-              }}
-              aria-label="Search products"
-            />
-
-            {searchTerm && (
-              <button
-                type="button"
-                className="clear-search"
-                onClick={() => setSearchTerm("")}
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-
-            <button type="submit" className="home-search-button">
-              Search
-            </button>
-          </form>
-
-          {searchTerm.trim() && (
-            <p className="search-feedback" aria-live="polite">
-              Press Search to explore matching products from our full collection.
-            </p>
-          )}
-
         </div>
       </section>
 
@@ -279,7 +195,7 @@ function Home() {
       </section>
 
       {/* Featured Products */}
-      <section className="featured-section" ref={featuredRef}>
+      <section className="featured-section">
 
         <div className="section-heading" data-aos="fade-up">
           <span>HANDPICKED FOR YOU</span>
@@ -296,10 +212,7 @@ function Home() {
                 className={
                   activeCategory === category ? "filter active" : "filter"
                 }
-                onClick={() => {
-                  setActiveCategory(category);
-                  setSearchTerm("");
-                }}
+                onClick={() => setActiveCategory(category)}
               >
                 {category}
               </button>
@@ -344,7 +257,7 @@ function Home() {
           </div>
         ) : (
           <p className="no-search-results">
-            No products found. Try another search.
+            No products found.
           </p>
         )}
 
@@ -357,12 +270,10 @@ function Home() {
         <p className="cart-message" data-aos="fade-up">
           Your shopping selections: {cartCount}
         </p>
-
       </section>
 
       {/* Customer Testimonials */}
       <section className="home-testimonials">
-
         <div className="section-heading" data-aos="fade-up">
           <span>LOVE FROM OUR CUSTOMERS</span>
           <h2>What Our Customers Say</h2>
@@ -370,7 +281,6 @@ function Home() {
         </div>
 
         <div className="home-testimonial-grid">
-
           <div className="home-testimonial-card" data-aos="fade-up">
             <div className="testimonial-stars">★★★★★</div>
             <div className="testimonial-quote">“</div>
@@ -435,7 +345,6 @@ function Home() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -465,7 +374,6 @@ function Home() {
 
       {/* Brand Promise */}
       <section className="promise-section">
-
         <div data-aos="fade-up" data-aos-delay="0">
           <span>✿</span>
           <h3>Beauty & Care</h3>
@@ -483,7 +391,6 @@ function Home() {
           <h3>Made To Shine</h3>
           <p>Feel confident every day.</p>
         </div>
-
       </section>
 
     </main>

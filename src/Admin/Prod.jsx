@@ -6,7 +6,6 @@ import "./Admin.css";
 const API = "http://localhost/belle-bloom-api/admin/product/list.php";
 
 // Correct product image paths
-
 const getImageUrl = (image) => {
   if (!image) return "";
 
@@ -23,7 +22,6 @@ const getImageUrl = (image) => {
   return `/${cleanImage}`;
 };
 
-
 function Products() {
   const navigate = useNavigate();
 
@@ -31,7 +29,7 @@ function Products() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch products from the database
+  // Fetch products from database
   const fetchProducts = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -57,24 +55,18 @@ function Products() {
         );
       }
 
-      // Check admin authentication
       if (response.status === 401) {
         navigate("/admin/login", { replace: true });
         return;
       }
 
-      // Check API response
       if (!response.ok || !data.success) {
-        throw new Error(
-          data.message || "Unable to fetch products."
-        );
+        throw new Error(data.message || "Unable to fetch products.");
       }
 
-      // Store products
       const productList = data.products || [];
       setProducts(productList);
 
-      // Display image paths in Console
       console.table(
         productList.map((product) => ({
           id: product.id,
@@ -98,50 +90,48 @@ function Products() {
     fetchProducts();
   }, [fetchProducts]);
 
-  // Delete functionality will be connected later
-  
-const handleDelete = async (id) => {
-  const confirmDelete = window.confirm(
-    "Are you sure you want to delete this product?"
-  );
-
-  if (!confirmDelete) return;
-
-  try {
-    const response = await fetch(
-      "http://localhost/belle-bloom-api/admin/product/delete.php",
-      {
-        method: "DELETE",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ id }),
-      }
+  // Delete product
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this product?"
     );
 
-    const data = await response.json();
+    if (!confirmDelete) return;
 
-    if (response.status === 401) {
-      navigate("/admin/login", { replace: true });
-      return;
+    try {
+      const response = await fetch(
+        "http://localhost/belle-bloom-api/admin/product/delete.php",
+        {
+          method: "DELETE",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ id }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        navigate("/admin/login", { replace: true });
+        return;
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to delete product.");
+      }
+
+      alert("Product deleted successfully!");
+
+      await fetchProducts();
+
+    } catch (err) {
+      console.error("Delete Product Error:", err);
+      alert(err.message || "Something went wrong.");
     }
-
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Unable to delete product.");
-    }
-
-    alert("Product deleted successfully!");
-
-    await fetchProducts();
-
-  } catch (err) {
-    console.error("Delete Product Error:", err);
-    alert(err.message || "Something went wrong.");
-  }
-};
-
+  };
 
   return (
     <div className="admin-products-page">
@@ -202,7 +192,6 @@ const handleDelete = async (id) => {
                 <th>Category</th>
                 <th>Price</th>
                 <th>Old Price</th>
-                <th>Tag</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -229,6 +218,7 @@ const handleDelete = async (id) => {
                   </td>
 
                   <td>{product.name}</td>
+
                   <td>{product.category}</td>
 
                   <td>
@@ -241,12 +231,7 @@ const handleDelete = async (id) => {
                       : "—"}
                   </td>
 
-                  <td>
-                    <span className="admin-product-tag">
-                      {product.tag || "None"}
-                    </span>
-                  </td>
-
+                  {/* Actions */}
                   <td>
                     <div className="admin-product-actions">
 
