@@ -21,6 +21,7 @@ function AdminLayout() {
     "/admin/products": "Products Management",
     "/admin/products/add": "Add Product",
     "/admin/enquiries": "Customer Enquiries",
+    "/admin/customer-activity": "Customer Activity",
   };
 
   const pageTitle =
@@ -90,9 +91,7 @@ function AdminLayout() {
 
           <NavLink
             to="/admin/dashboard"
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
           >
             <span>⌂</span>
             Dashboard
@@ -100,9 +99,7 @@ function AdminLayout() {
 
           <NavLink
             to="/admin/products"
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
           >
             <span>▣</span>
             Products
@@ -110,12 +107,18 @@ function AdminLayout() {
 
           <NavLink
             to="/admin/enquiries"
-            className={({ isActive }) =>
-              isActive ? "active" : ""
-            }
+            className={({ isActive }) => isActive ? "active" : ""}
           >
             <span>✉</span>
             Customer Enquiries
+          </NavLink>
+
+          <NavLink
+            to="/admin/customer-activity"
+            className={({ isActive }) => isActive ? "active" : ""}
+          >
+            <span>◷</span>
+            Customer Activity
           </NavLink>
 
         </nav>

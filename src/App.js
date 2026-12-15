@@ -37,6 +37,7 @@ import AddProduct from "./Admin/AddProduct";
 import EditProduct from "./Admin/EditProduct";
 import Enquiries from "./Admin/Enquiries";
 import AdminLayout from "./Admin/AdminLayout";
+import CustomerActivity from "./Admin/CustomerActivity";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -83,6 +84,7 @@ function AnimatedRoutes() {
           <Route path="products/add" element={<AddProduct />} />
           <Route path="products/edit/:id" element={<EditProduct />} />
           <Route path="enquiries" element={<Enquiries />} />
+          <Route path="customer-activity" element={<CustomerActivity />}/>
         </Route>
       </Routes>
 

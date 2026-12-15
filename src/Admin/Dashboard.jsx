@@ -11,25 +11,33 @@ function Dashboard() {
   const [checking, setChecking] = useState(true);
   const [productCount, setProductCount] = useState(0);
   const [enquiryCount, setEnquiryCount] = useState(0);
+  const [customerCount, setCustomerCount] = useState(0);
 
   useEffect(() => {
     const loadDashboard = async () => {
       try {
-        // Fetch product and enquiry counts
-        const [productResponse, enquiryResponse] =
-          await Promise.all([
-            fetch(`${API}/product/list.php`, {
-              credentials: "include",
-            }),
-            fetch(`${API}/enquiries/list.php`, {
-              credentials: "include",
-            }),
-          ]);
+        // Fetch product, enquiry and customer counts
+        const [
+          productResponse,
+          enquiryResponse,
+          activityResponse,
+        ] = await Promise.all([
+          fetch(`${API}/product/list.php`, {
+            credentials: "include",
+          }),
+          fetch(`${API}/enquiries/list.php`, {
+            credentials: "include",
+          }),
+          fetch(`${API}/customers/activity.php`, {
+            credentials: "include",
+          }),
+        ]);
 
-        // Redirect if the admin session has expired
+        // Redirect if admin session has expired
         if (
           productResponse.status === 401 ||
-          enquiryResponse.status === 401
+          enquiryResponse.status === 401 ||
+          activityResponse.status === 401
         ) {
           navigate("/admin/login", { replace: true });
           return;
@@ -37,6 +45,7 @@ function Dashboard() {
 
         const productData = await productResponse.json();
         const enquiryData = await enquiryResponse.json();
+        const activityData = await activityResponse.json();
 
         if (productResponse.ok && productData.success) {
           setProductCount(
@@ -48,6 +57,10 @@ function Dashboard() {
           setEnquiryCount(
             enquiryData.count ?? enquiryData.enquiries?.length ?? 0
           );
+        }
+
+        if (activityResponse.ok && activityData.success) {
+          setCustomerCount(activityData.totalCustomers ?? 0);
         }
       } catch (error) {
         console.error("Dashboard Error:", error);
@@ -102,6 +115,16 @@ function Dashboard() {
           </button>
         </div>
 
+        <div className="admin-stat-card">
+          <span>Total Customers</span>
+          <h2>{customerCount}</h2>
+          <p>Registered customers in your store</p>
+
+          <button onClick={() => navigate("/admin/customer-activity")}>
+            View Customer Activity →
+          </button>
+        </div>
+
       </section>
 
       {/* Quick Actions */}
@@ -129,6 +152,13 @@ function Dashboard() {
           <span>Customer Enquiries</span>
           <small>
             Read customer messages and contact details
+          </small>
+        </button>
+
+        <button onClick={() => navigate("/admin/customer-activity")}>
+          <span>Customer Activity</span>
+          <small>
+            View customer registrations and login history
           </small>
         </button>
 
