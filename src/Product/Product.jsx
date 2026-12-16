@@ -4,8 +4,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useCart } from "../Cart/CartContext";
 import "./Product.css";
 
-const API_BASE_URL = "http://192.168.1.27/belle-bloom-api";
-const API_URL = `${API_BASE_URL}/products/`;
+const API_BASE_URL = "http://localhost/belle-bloom-api";
+const API_URL = `${API_BASE_URL}/products/index.php`;
 
 const getProductImageUrl = (image) => {
   if (!image) return "";
